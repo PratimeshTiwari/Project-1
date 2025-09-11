@@ -1,8 +1,12 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import path from 'path';
+
 import productRoutes from './router/productRoutes.js';
 
-dotenv.config();
+dotenv.config({ path: path.resolve(process.cwd(), './.env') });
+
+
 const app = express();
 
 const PORT = process.env.PORT ?? 3355;
