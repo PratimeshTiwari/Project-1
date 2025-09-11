@@ -1,21 +1,38 @@
 import {getProduct,getProductById,addProduct,deleteProduct} from '../data/products.js';
 import {v4} from 'uuid';
 
-export const getAllProducts = (req,res)=>{
-    return res.status(200).json({
-        success : true,
-        message : "Products fetched",
-        data : getProduct()
-    });
-}
+//separte methods for getall and getbyid
+// export const getAllProducts = (req,res)=>{
+//     return res.status(200).json({
+//         success : true,
+//         message : "Products fetched",
+//         data : getProduct()
+//     });
+// }
 
-export const getSingleProduct = (req,res) => {
-    const result = getProductById(req.params.id);
-    if(!result.success){
-        return res.status(404).json(result);
+// export const getSingleProduct = (req,res) => {
+//     const result = getProductById(req.params.id);
+//     if(!result.success){
+//         return res.status(404).json(result);
+//     }
+//     return res.status(200).json(result);
+// }
+
+
+//combined method for getall and getone apis
+export const getProducts = (req,res) =>{
+    const {id} = req.params;
+    if(id){
+        const result = getProductById(id);
+        if(!result.success){
+            return res.status(404).json(result);
+        }
+        return res.status(200).json(result);
     }
+    const result = getProduct();
     return res.status(200).json(result);
 }
+
 
 
 export const createProduct = (req,res) => {

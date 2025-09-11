@@ -1,6 +1,12 @@
 let products = []
 
-export const getProduct = () => products;
+export const getProduct = () => {
+    return {
+        success : true,
+        message : "All products fetched",
+        data : products
+    };
+};
 export const getProductById = (id) => {
     for(let i = 0 ; i < products.length ; i++){
         if(products[i].id === id){
