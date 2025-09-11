@@ -1,13 +1,15 @@
 let products = []
 
-export const getProduct = () => {
+export const getProductDBController = () => {
     return {
         success : true,
         message : "All products fetched",
         data : products
     };
 };
-export const getProductById = (id) => {
+
+
+export const getProductByIdDBController = (id) => {
     for(let i = 0 ; i < products.length ; i++){
         if(products[i].id === id){
             return {
@@ -23,7 +25,7 @@ export const getProductById = (id) => {
     };
 }
 
-export const addProduct = (product) => {
+export const addOrUpdateProductDBController = (product) => {
     let found = false;
     for(let i = 0 ; i < products.length ; i++){
         if(products[i].id === product.id){
@@ -54,7 +56,7 @@ export const addProduct = (product) => {
     };
 }
 
-export const deleteProduct = (id) => {
+export const deleteProductDBController = (id) => {
     const initialLength = products.length;
     products = products.filter((p)=>p.id !== id);
 

@@ -1,13 +1,15 @@
 import express from 'express';
-import { getProducts,createProduct,deleteProductById,updateProductById } from '../controller/productController.js';
+import { getProducts,addOrUpdateProduct,deleteProductById} from '../controller/productController.js';
 const router = express.Router();
 
 
 
-router.get('/',getProducts);
+router.get('/',getProducts); //get all or get one route
+router.post('/',addOrUpdateProduct); //create and update route
+router.post('/:id',deleteProductById); //delete single product 
+
+//redundant apis
 // router.get('/:id',getSingleProduct);
-router.post('/',createProduct);
-router.delete('/:id',deleteProductById);
-router.patch('/:id',updateProductById);
+// router.patch('/:id',updateProductById);
 
 export default router;
