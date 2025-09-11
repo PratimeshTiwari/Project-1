@@ -21,7 +21,7 @@ import {v4} from 'uuid';
 
 //combined method for getall and getone apis
 export const getProducts = (req,res) =>{
-    const {id} = req.params;
+    const {id} = req.query;
     if(id){
         const result = getProductById(id);
         if(!result.success){
