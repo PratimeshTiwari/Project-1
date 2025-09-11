@@ -1,24 +1,6 @@
 import {getProductDBController,getProductByIdDBController,addOrUpdateProductDBController,deleteProductDBController} from '../data/products.js';
 import {v4} from 'uuid';
 
-//separte methods for getall and getbyid
-// export const getAllProducts = (req,res)=>{
-//     return res.status(200).json({
-//         success : true,
-//         message : "Products fetched",
-//         data : getProduct()
-//     });
-// }
-
-// export const getSingleProduct = (req,res) => {
-//     const result = getProductByIdDBController(req.params.id);
-//     if(!result.success){
-//         return res.status(404).json(result);
-//     }
-//     return res.status(200).json(result);
-// }
-
-
 //combined method for getall and getone apis
 export const getProducts = (req,res) =>{
     const {id} = req.query;
@@ -33,37 +15,6 @@ export const getProducts = (req,res) =>{
     return res.status(200).json(result);
 }
 
-
-
-//separate create and update functions 
-// export const createProduct = (req,res) => {
-//     const newProduct = {id : v4() , ...req.body};
-//     const result = addProduct(newProduct);
-//     res.status(200).json(result);
-// }
-// export const updateProductById = (req,res) => {
-//     const found = getProductByIdDBController(req.params.id);
-//     if(!found.success){
-//         return res.status(404).json(found);
-//     }
-
-//     let product = found.data;
-//     if(req.body.name !== undefined){
-//         product.name = req.body.name;
-//     }
-//     if(req.body.price !== undefined){
-//         product.price = req.body.price;
-//     }
-//     if(req.body.category !== undefined){
-//         product.category = req.body.category;
-//     }
-
-//     return res.status(200).json({
-//         success : true,
-//         message : "Product updated",
-//         data : product
-//     });
-// }
 
 //combined function for add and update 
 export const addOrUpdateProduct = (req,res) => {
@@ -90,7 +41,7 @@ export const addOrUpdateProduct = (req,res) => {
     return res.status(200).json(result);
 }
 
-
+//delete single product 
 export const deleteProductById = (req,res) => {
     const result = deleteProductDBController(req.params.id);
     if(!result.success){
